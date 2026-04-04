@@ -23,7 +23,41 @@ Baue deinen eigenen Dinosaurier-Park auf! Kaufe Dinos von Händlern, päppele Fu
 
 ### Starten
 
-Das Spiel ist ein einzelnes React-Artifact (`.jsx`). Einfach in [claude.ai](https://claude.ai) als Artifact rendern oder in ein React-Projekt einbinden.
+**Voraussetzung:** Node.js und npm müssen installiert sein.
+
+```bash
+# Arch / CachyOS
+paru -S nodejs npm
+
+# Ubuntu / Debian
+sudo apt install nodejs npm
+```
+
+**Spiel starten:**
+
+```bash
+git clone https://github.com/J0hnExample/Dinoparkmanager-.git
+cd Dinoparkmanager-
+chmod +x run.sh
+./run.sh dev
+```
+
+Das Script erstellt automatisch ein Vite+React-Projekt, installiert alle Abhängigkeiten und öffnet das Spiel im Browser unter `http://localhost:5173`.
+
+**Weitere Befehle:**
+
+```bash
+./run.sh build   # Baut statische HTML/JS Dateien nach ./dist/
+./run.sh clean   # Löscht alle Build-Artefakte
+```
+
+Die gebaute Version aus `./dist/` kann mit jedem Webserver gehostet werden, z.B.:
+
+```bash
+cd dist && python3 -m http.server 8080
+```
+
+**Ohne Setup:** Das `.jsx` kann auch direkt in [claude.ai](https://claude.ai) als Artifact gerendert werden — dort läuft es ohne Installation.
 
 ### Cheat
 
@@ -35,4 +69,4 @@ Das Spiel ist ein einzelnes React-Artifact (`.jsx`). Einfach in [claude.ai](http
 >
 > Dieses Projekt basiert auf meinem allerersten Programm aus dem Studium: *ProSaurier V.1.0*, geschrieben in C am 10.01.2016. Ein Terminal-basierter Dino-Park-Manager mit `struct`-Arrays, `gotoXY`-Cursor-Steuerung, `getch()`-Eingabe und Dateispeicherung über `fwrite`/`fread`. Die originalen Quelldateien (`zoo.c`, `lib.h`) liegen weiterhin im Repo.
 >
-
+> *By Sascha Athmer — seit 2016*
